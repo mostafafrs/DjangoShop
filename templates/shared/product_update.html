@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحه لاگین</title>
+<style>
+  @font-face {
+    font-family: 'Vazir';
+    src: url("{% static 'fonts/Vazir-Medium-FD.woff' %}") format('woff');
+    font-weight: normal;
+  }
+
+  body {
+    direction: rtl;
+    text-align: right;
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazir', tahoma;
+    font-size: 13px;
+    background-color: #f9f9f9;
+  }
+  .top2 {
+    padding: 15px;
+    background-color: #fff;
+    width: 300px;
+    margin: 100px auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+  }
+
+  .top2 .login {
+    text-align: center;
+    font-size: 18px;
+    color: #fc9492;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .top2 form input {
+    width: 100%;
+    background-color: #fdfdfd;
+    color: #000;
+    border: 1px solid #ccc;
+    padding-right: 10px;
+    height: 40px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+
+  .top2 form input:focus {
+    border-color: #fc9492;
+    outline: none;
+  }
+
+  .top2 form button {
+    width: 100%;
+    border: none;
+    height: 40px;
+    background-color: #fc9492;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+
+  .top2 form button:hover {
+    background-color: #e66e73;
+  }
+</style>
+</head>
+<body>
+
+<div class="top2">
+  <div class="login">ورود به سایت</div>
+  <form action="" method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">ورود</button>
+    
+  </form>
+</div>
+
+</body>
+</html>

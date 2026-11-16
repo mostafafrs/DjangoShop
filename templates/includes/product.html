@@ -1,0 +1,12 @@
+{% load static %}
+
+<div class="item">
+   {% if item.img %}
+      <a href="{{ item.get_absolute_url }}"><img src="{{ item.img.url }}" alt="{{ item.title }}" /></a>
+   {% else %}
+      <a href="{{ item.get_absolute_url }}"><img src="{% static 'img/coopen.png' %}" alt="تصویر ندارد" /></a>
+   {% endif %}
+
+   <h5>{{ item.title }}</h5>
+   <span>{{ item.price }} تومان</span>
+</div>

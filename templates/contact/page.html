@@ -1,0 +1,28 @@
+{% extends "index.html" %}
+      
+{% block Contact %}
+    <div class="container">
+        <div class="row">
+        <div class="col-md-12">
+            <h2>تماس با ما</h2>
+            <form method="POST" action="{% url 'contact' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">نام شما:</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">ایمیل شما:</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">پیام شما:</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">ارسال پیام</button>
+            </form>
+        </div>
+        </div>
+    </div>      
+{% endblock Contact %}
+   
